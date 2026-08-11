@@ -19,6 +19,16 @@
       }
     ],
     "paths": {
+      "@/actions/*": ["./core/actions/*"],
+      "@/app/*": ["./app/*"],
+      "@/core/*": ["./core/*"],
+      "@/config/*": ["./core/config/*"],
+      "@/exceptions/*": ["./core/exceptions/*"],
+      "@/interfaces/*": ["./core/interfaces/*"],
+      "@/lib/*": ["./core/lib/*"],
+      "@/schemas/*": ["./core/schemas/*"],
+      "@/types/*": ["./core/types/*"],
+      "@/ui/*": ["./ui/*"],
       "@/*": ["./*"]
     }
   },
