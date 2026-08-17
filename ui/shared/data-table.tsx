@@ -84,7 +84,7 @@ export function DataTable<T>({
             aria-label="Página anterior"
             disabled={!hasPreviousPage}
             onClick={() => goToPage(currentPage - 1)}
-            size="sm"
+            size="icon-sm"
             variant="secondary"
           >
             <ChevronLeft aria-hidden="true" className="size-4" />
@@ -111,7 +111,7 @@ export function DataTable<T>({
             aria-label="Próxima página"
             disabled={!hasNextPage}
             onClick={() => goToPage(currentPage + 1)}
-            size="sm"
+            size="icon-sm"
             variant="secondary"
           >
             <ChevronRight aria-hidden="true" className="size-4" />

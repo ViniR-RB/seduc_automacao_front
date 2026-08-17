@@ -4,11 +4,12 @@ import { twMerge } from "tailwind-merge";
 
 interface ModalProps {
   children: ReactNode;
+  className?: string;
   onOpenChange: (open: boolean) => void;
   open: boolean;
 }
 
-export function Modal({ children, onOpenChange, open }: ModalProps) {
+export function Modal({ children, className, onOpenChange, open }: ModalProps) {
   return (
     <Dialog.Root onOpenChange={onOpenChange} open={open}>
       <Dialog.Portal>
@@ -18,7 +19,10 @@ export function Modal({ children, onOpenChange, open }: ModalProps) {
         />
         <Dialog.Viewport className="fixed inset-0 z-10 flex items-center justify-center p-4">
           <Dialog.Popup
-            className="w-full max-w-lg overflow-hidden rounded-[18px] bg-app-surface shadow-control transition-[opacity,transform] data-ending-style:translate-y-1 data-ending-style:opacity-0 data-starting-style:translate-y-1 data-starting-style:opacity-0"
+            className={twMerge(
+              "max-h-[calc(100svh-2rem)] w-full max-w-lg overflow-y-auto rounded-[18px] bg-app-surface shadow-control transition-[opacity,transform] data-ending-style:translate-y-1 data-ending-style:opacity-0 data-starting-style:translate-y-1 data-starting-style:opacity-0",
+              className,
+            )}
             data-slot="modal"
           >
             {children}

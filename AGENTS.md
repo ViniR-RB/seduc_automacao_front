@@ -47,15 +47,22 @@ ou alterar uma página, siga o checklist correspondente.
   prefira as primitivas do Base UI.
 - Não crie Route Handlers em `app/api` para atuar como proxy/BFF. Essa pasta fica
   reservada ao endpoint do NextAuth (`app/api/auth/[...nextauth]/route.ts`).
-- As Server Actions devem fazer a checagem de autenticação e autorização no
-  servidor; o `proxy.ts` continua sendo a proteção otimista das rotas.
+- As Server Actions autenticadas não devem verificar token, sessão ou role
+  diretamente. Use exclusivamente `apiHttpClient.auth`: o `auth.interceptor`
+  recupera e envia o token automaticamente, e o backend aplica a autorização.
+  O `proxy.ts` e o layout privado continuam protegendo a navegação da interface.
 - Após uma mutação bem-sucedida em uma Server Action, invalide as tags dos
   dados afetados com `updateTag` de `next/cache`, para garantir
   read-your-own-writes. Use a tag literal do domínio, como `"schools"`.
-- Em chamadas autenticadas, use `apiHttpClient.auth`. O `auth.interceptor`
-  recupera o token no servidor e inclui o header `Authorization`; use `.unauth`
-  quando o token não deve acompanhar a requisição.
+- Em toda Server Action autenticada, use exclusivamente `apiHttpClient.auth`.
+  O `auth.interceptor` recupera automaticamente o token de acesso no servidor
+  e inclui o header `Authorization`; não recupere nem envie esse token
+  manualmente. Use `.unauth` somente quando a requisição não deve ser
+  autenticada.
 - Para ícones de interface, use `lucide-react`. Não use caracteres Unicode ou
   SVGs desenhados manualmente como ícones; defina `aria-hidden="true"` para
   ícones decorativos e um rótulo acessível (`aria-label`) para botões compostos
   apenas por ícone.
+- Para mensagens gerais de erro retornadas em `message`, prefira o snackbar
+  global disparado por `useSnackbar` no client-side. Mantenha erros de campo
+  junto ao respectivo campo do formulário.

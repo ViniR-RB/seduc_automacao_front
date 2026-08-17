@@ -2,7 +2,7 @@
 
 import { apiHttpClient } from "@/config/http-client";
 import type { Pagination, PaginationQuery } from "@/interfaces/pagination";
-import type { School, SchoolPayload } from "@/schemas/schools/school.schema";
+import type { School } from "@/schemas/schools/school.schema";
 
 export type SchoolsQuery = Partial<PaginationQuery> & {
   name?: string;
@@ -10,7 +10,7 @@ export type SchoolsQuery = Partial<PaginationQuery> & {
 
 export async function listSchoolsAction(
   query: SchoolsQuery = {},
-): Promise<Pagination<SchoolPayload>> {
+): Promise<Pagination<School>> {
   const params = new URLSearchParams();
   if (query.name?.trim()) params.set("name", query.name.trim());
   if (query.order) params.set("order", query.order);

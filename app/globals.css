@@ -11,6 +11,8 @@
   --color-primary-600: #168253;
   --color-primary-100: #e8f4ec;
   --color-primary-50: #f3faf5;
+  --color-warning-token: #a96f13;
+  --color-warning-background-token: #fff7e3;
   --radius-md: 12px;
   --shadow-sm: 0 3px 12px rgba(17, 61, 43, 0.06);
 }
@@ -28,6 +30,8 @@
   --color-on-brand-subtle: var(--color-primary-100);
   --color-on-brand-muted: var(--color-primary-100);
   --color-ring: var(--color-primary-600);
+  --color-warning: var(--color-warning-token);
+  --color-warning-background: var(--color-warning-background-token);
   --radius-control: var(--radius-md);
   --shadow-control: var(--shadow-sm);
   --font-sans: Inter, Manrope, system-ui, sans-serif;

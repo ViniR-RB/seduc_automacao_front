@@ -57,8 +57,13 @@ modais, devem usar primitivas do Base UI.
   `Input`, `Label` e `Modal`.
 - `ui/molecules/`: composições reutilizáveis de atoms.
 - `ui/shared/`: componentes usados por mais de uma área ou layout. Inclui
-  `Brand`, `Sidebar` e `DataTable`.
+  `Brand`, `Sidebar`, `DataTable` e `Snackbar`.
 
 `DataTable<T>` recebe os dados, colunas tipadas, uma chave por linha e
 `PaginationMeta`. Ele renderiza a tabela, o estado vazio e os controles de
 paginação; a navegação é fornecida pelo hook `usePagination` em `core/hooks/`.
+
+`SnackbarProvider` deve envolver a aplicação no layout raiz. Componentes
+client-side usam `useSnackbar` para emitir mensagens `info`, `warning` ou
+`error`. O snackbar usa uma camada acima dos modais para que as mensagens
+permaneçam visíveis durante interações em diálogos.

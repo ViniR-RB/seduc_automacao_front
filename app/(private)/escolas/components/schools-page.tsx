@@ -17,6 +17,7 @@ import { Input } from "@/ui/atoms/input";
 import { Label } from "@/ui/atoms/label";
 import { Modal, ModalDescription, ModalTitle } from "@/ui/atoms/modal";
 import { DataTable, type DataTableColumn } from "@/ui/shared/data-table";
+import { useSnackbar } from "@/ui/shared/snackbar";
 
 interface SchoolsPageProps {
   initialMeta: PaginationMeta;
@@ -45,6 +46,7 @@ export function SchoolsPage({
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { error: showError } = useSnackbar();
   const [query, setQuery] = useState(initialSearch);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const submittedQuery = useRef(initialSearch);
@@ -96,21 +98,20 @@ export function SchoolsPage({
       const result = await createSchoolAction(input);
 
       if (!result.success) {
-        setError(result.status === 409 ? "idExternal" : "root", {
-          message:
-            result.status === 409
-              ? "Este ID externo já está cadastrado."
-              : result.message,
-        });
+        if (result.status === 409) {
+          setError("idExternal", {
+            message: "Este ID externo já está cadastrado.",
+          });
+        } else {
+          showError(result.message);
+        }
         return;
       }
 
       setIsDialogOpen(false);
       router.refresh();
     } catch {
-      setError("root", {
-        message: "Não foi possível cadastrar a escola. Tente novamente.",
-      });
+      showError("Não foi possível cadastrar a escola. Tente novamente.");
     }
   }
 
@@ -193,9 +194,8 @@ export function SchoolsPage({
             </div>
             <Button
               aria-label="Fechar"
-              className="px-2"
               onClick={closeDialog}
-              size="sm"
+              size="icon-sm"
               variant="ghost"
             >
               <X aria-hidden="true" className="size-5" />

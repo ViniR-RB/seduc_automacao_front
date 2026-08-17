@@ -8,7 +8,9 @@ Voltar ao [índice](./index.md).
 3. Rotas privadas ficam em `app/(private)/` e devem ter proteção definitiva no
    layout do grupo, com autenticação e autorização no servidor.
 4. Inclua toda nova URL privada no `matcher` de `proxy.ts`. O proxy é uma
-   proteção otimista; ele não substitui a validação no layout ou nas actions.
+   proteção otimista; ele não substitui a validação no layout privado. As
+   Server Actions usam `apiHttpClient.auth`, cujo interceptor encaminha o token
+   ao backend para autenticação e autorização.
 5. `app/api` é reservado exclusivamente ao NextAuth. Não crie Route Handlers
    para proxy/BFF.
 

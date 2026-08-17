@@ -51,9 +51,11 @@ atual pelo Context7 antes de implementar.
 - Todo arquivo de action inicia com `"use server"`.
 - Uma action executa somente uma responsabilidade, como listar, criar, editar
   ou remover; não reúna operações distintas no mesmo arquivo.
-- Actions autenticadas validam autenticação e autorização no servidor e usam
-  `apiHttpClient.auth`. Use `apiHttpClient.unauth` somente quando o token não
-  deve ser enviado.
+- Actions autenticadas usam exclusivamente `apiHttpClient.auth`; não verificam
+  token, sessão ou role diretamente. O `auth.interceptor` recupera o token de
+  acesso automaticamente no servidor e inclui o header `Authorization`, e o
+  backend aplica a autorização. Use `apiHttpClient.unauth` somente quando a
+  requisição não deve ser autenticada.
 - Após uma mutação bem-sucedida, a action deve chamar `updateTag` de
   `next/cache` para invalidar os dados afetados. Use a tag literal do domínio,
   como `"schools"`, garantindo que o usuário leia imediatamente os próprios

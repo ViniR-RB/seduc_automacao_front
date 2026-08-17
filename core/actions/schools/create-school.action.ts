@@ -2,8 +2,9 @@
 
 import { updateTag } from "next/cache";
 
-import { type ActionResult, failureFrom } from "@/actions/schools/_shared";
+import { failureFrom } from "@/actions/_shared";
 import { apiHttpClient } from "@/config/http-client";
+import type { ActionResult } from "@/interfaces/action-result";
 import type { School, SchoolPayload } from "@/schemas/schools/school.schema";
 
 export async function createSchoolAction(
